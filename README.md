@@ -30,5 +30,5 @@ Touch an image to reveal color on a grayscale photo. Uses `RenderEffect`, `smoot
 
 1. Check out `main`
 2. Open in Android Studio
-3. Work through the examples in order — each file has TODOs marking what to implement
+3. Work through the examples in order — fill in the empty shaders and wire up the Compose side
 4. Check `solutions` if you get stuck
