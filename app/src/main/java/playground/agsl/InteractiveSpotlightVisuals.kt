@@ -23,8 +23,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 const val SPOTLIGHT_SHADER = """
+    uniform shader contents;
+    uniform float2 touch;
     half4 main(in float2 fragCoord) {
-        return half4(0.0, 0.0, 0.0, 1.0);
+        half4 initialColor = contents.eval(fragCoord);
+        float luminosoty = dot(initialColor.rgb, half3(0.299, 0.587, 0.114));
+        half3 gray = half3(luminosoty);
+        float dist = distance(fragCoord, touch);
+        float spotlight = 1.0 - smoothstep(100, 200, dist);
+        half3 finalColor = mix(gray, initialColor.rgb, spotlight);
+        return half4(finalColor, initialColor.a);
     }
 """
 
@@ -55,7 +63,13 @@ fun InteractiveSpotlightVisuals() {
                                 touchY = position.y
                             }
                         }
-                    }
+                    }.graphicsLayer {
+                        shader.setFloatUniform("touch", touchX, touchY)
+                        renderEffect =
+                            RenderEffect
+                                .createRuntimeShaderEffect(shader, "contents")
+                                .asComposeRenderEffect()
+                    },
         )
     }
 }

@@ -19,8 +19,14 @@ import androidx.compose.ui.tooling.preview.Preview
 
 const val SHAPE_SHADER = """
     uniform float2 resolution;
+    uniform float time;
     half4 main(in float2 fragCoord) {
-        return half4(0.0, 0.0, 0.0, 1.0);
+        vec2 uv = (fragCoord.xy - 0.5 * resolution.xy) / min(resolution.x, resolution.y);
+        float radius = 0.3 - 0.1 * sin(time);
+        float dist = length(uv) - radius;
+        float glow = 0.015 / abs(dist);
+        vec3 color = vec3(0.1, 0.4, 0.8) * glow;
+        return half4(color, 1.0);
     }
 """
 
@@ -47,6 +53,7 @@ fun NeonShapeVisuals() {
             .drawWithCache {
                 shader.setFloatUniform("resolution", size.width, size.height)
                 onDrawBehind {
+                    shader.setFloatUniform("time", time)
                     drawRect(brush = shaderBrush)
                 }
             }

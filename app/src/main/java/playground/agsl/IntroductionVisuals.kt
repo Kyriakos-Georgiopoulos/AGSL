@@ -28,6 +28,14 @@ import androidx.compose.ui.unit.sp
 
 
 const val INTRO_SHADER = """
+    uniform float2 resolution;
+    uniform float time;
+
+    half4 main(in float2 fragCoord) {
+        vec2 uv = fragCoord.xy / resolution.xy;
+        vec3 color = 0.5 + 0.5 * sin(time + uv.xyx + vec3(0.8, 2, 4));
+        return half4(color, 1.0);
+    }
 """
 
 @Composable
@@ -51,7 +59,10 @@ fun IntroductionVisuals() {
         modifier = Modifier
             .fillMaxSize()
             .drawWithCache {
+                shader.setFloatUniform("resolution", size.width, size.height)
                 onDrawBehind {
+                    shader.setFloatUniform("time", time)
+                    drawRect(brush = shaderBrush)
                 }
             },
         contentAlignment = Alignment.Center
