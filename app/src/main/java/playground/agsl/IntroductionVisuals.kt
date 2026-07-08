@@ -28,6 +28,9 @@ import androidx.compose.ui.unit.sp
 
 
 const val INTRO_SHADER = """
+     half4 main(in float2 fragCoord) {
+        return half4(0.0, 0.0, 0.0, 1.0);
+    }
 """
 
 @Composable
